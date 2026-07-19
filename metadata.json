@@ -1,0 +1,6 @@
+{
+  "name": "Uganda Child Nutrition & Milk Access",
+  "description": "A public evidence and programme-management platform helping Uganda measure child nutrition inequalities, connect schools with safe local milk supplies, and evaluate interventions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
