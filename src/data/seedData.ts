@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Region, School, MilkDelivery, SupplyDemandListing, OutcomeObservation } from '../types';
+import { Region, School, MilkDelivery, SupplyDemandListing, OutcomeObservation, AgeBandMetrics, HouseholdNutritionTrack } from '../types';
 
 export const BENCHMARK_200_LITRES = 200; // annual litres per capita benchmark (FAO / WHO)
 
@@ -435,3 +435,115 @@ export const initialOutcomes: OutcomeObservation[] = [
     source: 'UNEB Reports',
   },
 ];
+
+export const initialAgeBands: AgeBandMetrics[] = [
+  {
+    ageBand: '0-5 (Preschool)',
+    malnutritionRate: 26.0,
+    enrolmentRate: 0.0, // Pre-primary enrollment is very low/not tracked systematically
+    dropoutRate: 0.0, // N/A
+    nutritionSource: 'Home-Based / Parental Provisions (High Vulnerability)',
+    sampleSize: 1250,
+  },
+  {
+    ageBand: '6-12 (Primary)',
+    malnutritionRate: 14.2,
+    enrolmentRate: 91.5,
+    dropoutRate: 6.8, // Dropout rate linked to school lunch deficits
+    nutritionSource: 'School Milk & Porridge Programs (Active Support)',
+    sampleSize: 2400,
+  },
+  {
+    ageBand: '13-17 (Adolescent)',
+    malnutritionRate: 9.5,
+    enrolmentRate: 38.4, // Drop in enrollment for secondary level
+    dropoutRate: 14.5, // High dropout rate (especially females)
+    nutritionSource: 'Home/Boarding School Feeding (Moderate Security)',
+    sampleSize: 1850,
+  },
+];
+
+export const initialHouseholds: HouseholdNutritionTrack[] = [
+  {
+    id: 'hh-1',
+    householdHead: 'Florence Akello',
+    district: 'Lira',
+    subCounty: 'Ojwina',
+    preschoolersCount: 2,
+    schoolAgeCount: 3,
+    nutritionAccessStatus: 'Severe Deficit',
+    milkIntakeLitresPerMonth: 4,
+    hasSchoolDropout: true,
+    dropoutReason: 'Unable to provide mid-day meal fees; child stayed home due to lethargy.',
+    lastCheckedDate: '2026-07-15',
+    notes: 'Florence indicates milk is too expensive (2500 UGX/L). Children show signs of micro-nutrient deficiencies.',
+  },
+  {
+    id: 'hh-2',
+    householdHead: 'John Okello',
+    district: 'Lira',
+    subCounty: 'Ngetta',
+    preschoolersCount: 1,
+    schoolAgeCount: 2,
+    nutritionAccessStatus: 'Vulnerable',
+    milkIntakeLitresPerMonth: 8,
+    hasSchoolDropout: false,
+    lastCheckedDate: '2026-07-16',
+    notes: 'Accesses milk occasionally through local dairy cooperative discounts.',
+  },
+  {
+    id: 'hh-3',
+    householdHead: 'Grace Kembabazi',
+    district: 'Mbarara',
+    subCounty: 'Biharwe',
+    preschoolersCount: 1,
+    schoolAgeCount: 4,
+    nutritionAccessStatus: 'Secure',
+    milkIntakeLitresPerMonth: 35,
+    hasSchoolDropout: false,
+    lastCheckedDate: '2026-07-12',
+    notes: 'Active dairy farming household. Children consume fresh farm milk daily.',
+  },
+  {
+    id: 'hh-4',
+    householdHead: 'David Opio',
+    district: 'Oyam',
+    subCounty: 'Loro',
+    preschoolersCount: 3,
+    schoolAgeCount: 2,
+    nutritionAccessStatus: 'Severe Deficit',
+    milkIntakeLitresPerMonth: 2,
+    hasSchoolDropout: true,
+    dropoutReason: 'High stunting in 4-year-old child; oldest school-going child dropped out to assist at home.',
+    lastCheckedDate: '2026-07-18',
+    notes: 'Household income extremely constrained. Relies on subsistence farming.',
+  },
+  {
+    id: 'hh-5',
+    householdHead: 'Sarah Beatrice Namara',
+    district: 'Mbarara',
+    subCounty: 'Kakoba',
+    preschoolersCount: 2,
+    schoolAgeCount: 1,
+    nutritionAccessStatus: 'Moderate Access',
+    milkIntakeLitresPerMonth: 18,
+    hasSchoolDropout: false,
+    lastCheckedDate: '2026-07-14',
+    notes: 'Buys milk from local vendors but scaling down due to milk price increases.',
+  },
+  {
+    id: 'hh-6',
+    householdHead: 'Denis Anywar',
+    district: 'Gulu',
+    subCounty: 'Bardege',
+    preschoolersCount: 2,
+    schoolAgeCount: 3,
+    nutritionAccessStatus: 'Vulnerable',
+    milkIntakeLitresPerMonth: 6,
+    hasSchoolDropout: true,
+    dropoutReason: 'Frequent illness and lack of morning breakfast led to school dropout.',
+    lastCheckedDate: '2026-07-17',
+    notes: 'Preschoolers (ages 2 and 4) are currently showing moderate stunting. Mother seeking nutritional support.',
+  },
+];
+

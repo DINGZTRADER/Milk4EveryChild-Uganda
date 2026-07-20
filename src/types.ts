@@ -52,3 +52,28 @@ export interface OutcomeObservation {
   reporting_period: string;
   source: string;
 }
+
+export interface AgeBandMetrics {
+  ageBand: '0-5 (Preschool)' | '6-12 (Primary)' | '13-17 (Adolescent)';
+  malnutritionRate: number; // percentage
+  enrolmentRate: number; // percentage
+  dropoutRate: number; // percentage
+  nutritionSource: string; // e.g. "Home-Based / Parent Purchased", "School Feeding Program"
+  sampleSize: number;
+}
+
+export interface HouseholdNutritionTrack {
+  id: string;
+  householdHead: string;
+  district: string;
+  subCounty: string;
+  preschoolersCount: number; // 0-5 yr
+  schoolAgeCount: number; // 6-17 yr
+  nutritionAccessStatus: 'Secure' | 'Moderate Access' | 'Vulnerable' | 'Severe Deficit';
+  milkIntakeLitresPerMonth: number;
+  hasSchoolDropout: boolean;
+  dropoutReason?: string;
+  lastCheckedDate: string;
+  notes?: string;
+}
+

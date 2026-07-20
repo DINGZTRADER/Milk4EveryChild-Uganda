@@ -9,15 +9,16 @@
  */
 
 import React, { useState, useEffect } from 'react';
-import { Milk, Activity, BarChart3, RefreshCw, Layers, Menu, X, Download, Share2, Check, Search } from 'lucide-react';
-import { initialRegions, initialSchools, initialDeliveries, initialListings, initialOutcomes } from './data/seedData';
-import { Region, School, MilkDelivery, SupplyDemandListing, OutcomeObservation } from './types';
+import { Milk, Activity, BarChart3, RefreshCw, Layers, Menu, X, Download, Share2, Check, Search, Home } from 'lucide-react';
+import { initialRegions, initialSchools, initialDeliveries, initialListings, initialOutcomes, initialAgeBands, initialHouseholds } from './data/seedData';
+import { Region, School, MilkDelivery, SupplyDemandListing, OutcomeObservation, AgeBandMetrics, HouseholdNutritionTrack } from './types';
 import DashboardTab from './components/DashboardTab';
 import TrackerTab from './components/TrackerTab';
 import MatchingTab from './components/MatchingTab';
 import ComparisonTab from './components/ComparisonTab';
+import HouseholdTab from './components/HouseholdTab';
 
-type TabID = 'dashboard' | 'tracker' | 'matching' | 'comparison';
+type TabID = 'dashboard' | 'tracker' | 'matching' | 'comparison' | 'household';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabID>('dashboard');
@@ -56,6 +57,16 @@ export default function App() {
     return saved ? JSON.parse(saved) : initialOutcomes;
   });
 
+  const [ageBands, setAgeBands] = useState<AgeBandMetrics[]>(() => {
+    const saved = localStorage.getItem('ug_agebands');
+    return saved ? JSON.parse(saved) : initialAgeBands;
+  });
+
+  const [households, setHouseholds] = useState<HouseholdNutritionTrack[]>(() => {
+    const saved = localStorage.getItem('ug_households');
+    return saved ? JSON.parse(saved) : initialHouseholds;
+  });
+
   // Save states to local storage on changes
   useEffect(() => {
     localStorage.setItem('ug_regions', JSON.stringify(regions));
@@ -77,25 +88,32 @@ export default function App() {
     localStorage.setItem('ug_outcomes', JSON.stringify(outcomes));
   }, [outcomes]);
 
+  useEffect(() => {
+    localStorage.setItem('ug_agebands', JSON.stringify(ageBands));
+  }, [ageBands]);
+
+  useEffect(() => {
+    localStorage.setItem('ug_households', JSON.stringify(households));
+  }, [households]);
+
   // Handle resetting state back to defaults
   const handleResetData = () => {
     if (window.confirm('Are you sure you want to reset all recorded logs and marketplace entries back to default pilot values?')) {
-      // Calculate statistics of what was modified
-      const schoolDiff = schools.length;
-      const deliveryDiff = deliveries.length;
-      const listingDiff = listings.length;
-
       localStorage.removeItem('ug_regions');
       localStorage.removeItem('ug_schools');
       localStorage.removeItem('ug_deliveries');
       localStorage.removeItem('ug_listings');
       localStorage.removeItem('ug_outcomes');
+      localStorage.removeItem('ug_agebands');
+      localStorage.removeItem('ug_households');
       
       setRegions(initialRegions);
       setSchools(initialSchools);
       setDeliveries(initialDeliveries);
       setListings(initialListings);
       setOutcomes(initialOutcomes);
+      setAgeBands(initialAgeBands);
+      setHouseholds(initialHouseholds);
 
       showToast(`Database reset! Wiped custom entries & restored defaults: ${initialSchools.length} schools, ${initialDeliveries.length} deliveries, and ${initialListings.length} market registry posts.`);
     }
@@ -130,6 +148,10 @@ export default function App() {
       datasetName = 'district_nutrition_outcomes';
       dataToExport = outcomes;
       recordsCount = outcomes.length;
+    } else if (activeTab === 'household') {
+      datasetName = 'household_nutrition_tracking';
+      dataToExport = households;
+      recordsCount = households.length;
     }
 
     const jsonString = `data:text/json;charset=utf-8,${encodeURIComponent(
@@ -166,6 +188,8 @@ export default function App() {
         return { section: 'Marketplace', page: 'Supply & Demand Registry' };
       case 'comparison':
         return { section: 'Evidence', page: 'Analytical Framework & Comparison' };
+      case 'household':
+        return { section: 'Household', page: 'Age Bands & Home Nutrition' };
     }
   };
 
@@ -180,6 +204,8 @@ export default function App() {
         return 'Filter listings or contacts...';
       case 'comparison':
         return 'Filter district...';
+      case 'household':
+        return 'Filter household head, district, or sub-county...';
       default:
         return 'Search & filter active view...';
     }
@@ -285,6 +311,22 @@ export default function App() {
           >
             <BarChart3 className={`h-4 w-4 ${activeTab === 'comparison' ? 'text-blue-400' : 'opacity-60'}`} />
             <span className="text-xs font-semibold">Evidence & Comparison</span>
+          </button>
+
+          {/* Nav Item 5 */}
+          <button
+            onClick={() => {
+              setActiveTab('household');
+              setIsMobileMenuOpen(false);
+            }}
+            className={`w-full text-left px-6 py-3.5 flex items-center gap-3 transition-all duration-150 ${
+              activeTab === 'household'
+                ? 'bg-blue-600/20 border-l-4 border-blue-500 text-white font-medium'
+                : 'text-slate-400 hover:bg-slate-800 hover:text-slate-100'
+            }`}
+          >
+            <Home className={`h-4 w-4 ${activeTab === 'household' ? 'text-blue-400' : 'opacity-60'}`} />
+            <span className="text-xs font-semibold">Household & Age Bands</span>
           </button>
         </nav>
 
@@ -396,6 +438,15 @@ export default function App() {
               />
             )}
             {activeTab === 'comparison' && <ComparisonTab outcomes={outcomes} searchQuery={searchQuery} />}
+            {activeTab === 'household' && (
+              <HouseholdTab
+                households={households}
+                setHouseholds={setHouseholds}
+                ageBands={ageBands}
+                searchQuery={searchQuery}
+                showToast={showToast}
+              />
+            )}
           </div>
         </div>
 
